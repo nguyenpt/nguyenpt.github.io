@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  Copyright (c) 2026 Phong Nguyen. All rights reserved.
+  Source: https://github.com/nguyenpt/nguyenpt.github.io
+  This design and its markup are original work. Reuse without permission is not licensed.
+-->
+<html lang="en" data-build="pn-2026-a7f31c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +29,7 @@
 
     --wrap: 900px;
     --step: clamp(5rem, 11vh, 8rem);
+    --canopy-inset: 28px;
   }
 
   *{ box-sizing:border-box; }
@@ -42,7 +48,13 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  .wrap{ max-width:var(--wrap); margin:0 auto; padding:0 28px; }
+  .wrap{ max-width:var(--wrap); margin:0 auto; padding:0 var(--canopy-inset); }
+
+  .u-mark{
+    position:absolute; width:1px; height:1px;
+    overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+    white-space:nowrap;
+  }
 
   a{ color:var(--amber); text-decoration:none; }
   a:hover{ text-decoration:underline; text-underline-offset:4px; }
@@ -323,7 +335,10 @@
 </main>
 
 <footer>
-  <div class="wrap"><p>Built and maintained by Phong Nguyen</p></div>
+  <div class="wrap">
+    <p>Built and maintained by Phong Nguyen</p>
+    <span class="u-mark" aria-hidden="true">pn-src-a7f31c-2026</span>
+  </div>
 </footer>
 
 <script>
