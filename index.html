@@ -1,61 +1,347 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phong Nguyen — Retail & Store Systems</title>
+<meta name="description" content="Phong Nguyen — IT Team Leader at Spinx. Network and store systems infrastructure across 100+ fuel and convenience retail locations in the Carolinas.">
 
-<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" type="text/css" href="style.css" />
+<style>
+  :root{
+    /* asphalt at night */
+    --bg:        #0B0E11;
+    --panel:     #13171C;
+    --rule:      #222A31;
+    --text:      #D9DFE5;
+    --dim:       #79858F;
+    /* sodium vapour under the canopy */
+    --amber:     #E8A33D;
+    --amber-dim: #8A5F1F;
 
+    --wrap: 900px;
+    --step: clamp(5rem, 11vh, 8rem);
+  }
 
-<html>
-  
-  
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Archivo', system-ui, sans-serif;
+    font-weight:400;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:var(--wrap); margin:0 auto; padding:0 28px; }
+
+  a{ color:var(--amber); text-decoration:none; }
+  a:hover{ text-decoration:underline; text-underline-offset:4px; }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:2px; }
+
+  /* ---------- the canopy light: one motif, reused ---------- */
+  .lightbar{
+    height:1px; border:0; margin:0;
+    background:linear-gradient(90deg,
+      transparent 0%, var(--amber-dim) 18%, var(--amber) 50%, var(--amber-dim) 82%, transparent 100%);
+    opacity:.55;
+  }
+  .lightbar.short{ max-width:200px; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(11,14,17,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .navrow{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .mark{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.14em;
+    color:var(--text); text-transform:uppercase;
+  }
+  .mark:hover{ text-decoration:none; color:var(--amber); }
+  nav ul{ display:flex; gap:30px; list-style:none; margin:0; padding:0; }
+  nav a{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.09em;
+    color:var(--dim); text-transform:lowercase;
+  }
+  nav a:hover{ color:var(--amber); text-decoration:none; }
+  @media (max-width:680px){ nav{ display:none; } }
+
+  /* ---------- shared section furniture ---------- */
+  section{ padding-top:var(--step); }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--amber); margin:0 0 14px;
+  }
+  h2{
+    font-size:clamp(1.5rem,3.4vw,2rem); font-weight:600; letter-spacing:-.015em;
+    margin:0 0 8px;
+  }
+  .lede{ color:var(--dim); max-width:60ch; margin:0 0 34px; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:clamp(4.5rem,14vh,9rem); padding-bottom:.5rem; }
+  .hero .eyebrow{ color:var(--dim); }
+  .hero h1{
+    font-size:clamp(2.9rem,9vw,5.1rem); font-weight:800; letter-spacing:-.035em;
+    line-height:1.02; margin:0 0 6px;
+  }
+  .hero .role{
+    font-size:clamp(1.15rem,3.2vw,1.6rem); font-weight:500; color:var(--dim);
+    letter-spacing:-.01em; margin:0 0 30px; max-width:24ch;
+  }
+  .hero-bar{ margin:0 0 30px; }
+  .hero p.bio{ max-width:56ch; color:var(--dim); margin:0 0 34px; }
+  .hero p.bio strong{ color:var(--text); font-weight:500; }
+
+  .cta{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.06em;
+    color:var(--amber); border:1px solid var(--amber-dim);
+    padding:13px 24px; border-radius:2px;
+    transition:background-color .18s ease, border-color .18s ease;
+  }
+  .cta:hover{ background:rgba(232,163,61,.09); border-color:var(--amber); text-decoration:none; }
+
+  /* ---------- capability grid ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+  .cell{ background:var(--bg); padding:26px 24px; }
+  .cell h3{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--amber);
+    margin:0 0 10px;
+  }
+  .cell p{ margin:0; font-size:15.5px; color:var(--dim); line-height:1.6; }
+
+  /* ---------- experience ---------- */
+  .job{ padding:26px 0; border-top:1px solid var(--rule); }
+  .job:last-of-type{ border-bottom:1px solid var(--rule); }
+  .job-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:4px; }
+  .job-title{ font-size:1.08rem; font-weight:600; letter-spacing:-.01em; }
+  .job-org{ color:var(--amber); font-weight:500; }
+  .job-when{
+    margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:.06em; color:var(--dim); white-space:nowrap;
+  }
+  @media (max-width:560px){ .job-when{ margin-left:0; width:100%; } }
+  .job ul{ margin:12px 0 0; padding-left:0; list-style:none; }
+  .job li{ position:relative; padding-left:20px; color:var(--dim); font-size:15.5px; margin-bottom:7px; }
+  .job li::before{
+    content:""; position:absolute; left:0; top:.68em;
+    width:7px; height:1px; background:var(--amber-dim);
+  }
+
+  /* ---------- work ---------- */
+  .proj{
+    display:block; border:1px solid var(--rule); border-radius:2px;
+    padding:24px; margin-bottom:14px; color:inherit;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .proj:hover{ border-color:var(--amber-dim); transform:translateY(-2px); text-decoration:none; }
+  .proj h3{ font-size:1.05rem; font-weight:600; margin:0 0 8px; letter-spacing:-.01em; }
+  .proj p{ margin:0 0 14px; color:var(--dim); font-size:15.5px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.07em;
+    color:var(--dim); border:1px solid var(--rule); padding:3px 9px; border-radius:2px;
+  }
+
+  /* ---------- contact ---------- */
+  #contact{ padding-bottom:var(--step); }
+  .contact-inner{ max-width:56ch; }
+  .contact-inner p{ color:var(--dim); margin:0 0 30px; }
+  .links{ display:flex; flex-wrap:wrap; gap:26px; margin-top:26px; }
+  .links a{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.06em; color:var(--dim);
+  }
+  .links a:hover{ color:var(--amber); }
+
+  footer{ border-top:1px solid var(--rule); padding:26px 0; }
+  footer p{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.06em;
+    color:var(--dim); margin:0; text-align:center;
+  }
+
+  /* ---------- motion ---------- */
+  .rise{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .rise.seen{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .rise{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
 <body>
 
-<div id="navbar" class="navbar">
-  <a class="active" href="#home">Home</a>
-  <a href="#welcome-section">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
-</div>
-
-<div id="welcome-section">
-  <div id="welcome-text">
-    <h1>Hey, I'm Phong</h1>
-    <p>A developer.</p>
+<header>
+  <div class="wrap navrow">
+    <a class="mark" href="#top">PN</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work-on">what i work on</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
   </div>
-</div>
-  
-<div id="projects">
-  <h2>These are some of my projects...   </h2>
-  
-  <div class="project-tile">
-    <img class="project-picture" src="https://raw.githubusercontent.com/nguyenpt/nguyenpt.github.io/master/images/FireShot%20Capture%20003%20-%20Obama%20Tribute%20Page%20-%20codepen.io.png" alt="project">
-      
-      <div class="project-title"><a href="https://codepen.io/nguyenpt/pen/RpdVMJ">Obama Tribute Page</a></div>
-  </div>
-  
-  <div class="project-tile">
-    <img class="project-picture" src="https://github.com/nguyenpt/nguyenpt.github.io/blob/master/images/FireShot%20Capture%20004%20-%20Product%20Landing%20Page%20-%20codepen.io.png?raw=true" alt="project">
-      
-      <div class="project-title"><a href="https://codepen.io/nguyenpt/full/ywrBjM">Sample Landing Page</a></div>
-  </div>
-</div>
-   
-<div id="contact">
-  
-  <h3>Feel free to contact me...</h3>
-  
-  <a id="profile-link" href="https://github.com/nguyenpt" target="_blank"><i class="fab fa-github"></i>
+</header>
 
-</a>
-  
-  <a id="profile-link" href="mailto:nguyenp674@gmail.com" target="_blank"><i class="fa fa-envelope" aria-hidden="true"></i>
-  </a>
-  <a id="profile-link" href="https://www.linkedin.com/in/phong-nguyen-626b97104/" target="_blank"><i class="fab fa-linkedin-in"></i>
-  </a>
-  
-  
+<main id="top">
 
-</div>
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <p class="eyebrow">Upstate South Carolina</p>
+    <h1>Phong Nguyen</h1>
+    <p class="role">I keep store systems running across 100+ stores in the Carolinas.</p>
+    <hr class="lightbar hero-bar">
+    <p class="bio">
+      I lead an IT team at <strong>Spinx</strong>, a fuel and convenience retailer operating more
+      than 100 stores across North and South Carolina — networks, workstations, identity, and the
+      store systems that have to come back up before the next shift starts. Most of what I do sits
+      in the gap between vendors, where the documentation runs out.
+    </p>
+    <a class="cta" href="#contact">Get in touch</a>
+  </section>
+
+  <!-- ============ WHAT I WORK ON ============ -->
+  <section id="work-on" class="wrap rise">
+    <p class="eyebrow">What I work on</p>
+    <h2>Store systems, end to end</h2>
+    <p class="lede">
+      Retail infrastructure fails in ways that office IT doesn't — at 5am, at a site 40 minutes away,
+      while fuel is still pumping. These are the areas I spend my time in.
+    </p>
+    <div class="grid">
+      <div class="cell">
+        <h3>Network infrastructure</h3>
+        <p>Firewall and switch deployment across store locations, site-to-site connectivity,
+           hardware failure diagnosis, and RMA through to replacement.</p>
+      </div>
+      <div class="cell">
+        <h3>Fleet &amp; identity</h3>
+        <p>Windows workstation fleets and Active Directory across sites — imaging, patching,
+           vulnerability remediation, and scripted fleet-wide change through PowerShell.</p>
+      </div>
+      <div class="cell">
+        <h3>Vendor integration</h3>
+        <p>Coordinating across POS, payment, and fuel system vendors during rollouts, and
+           translating between teams that don't share a vocabulary.</p>
+      </div>
+      <div class="cell">
+        <h3>New store builds</h3>
+        <p>Standing up the full technology stack for new locations on a build schedule — network,
+           POS, and payment integrations, delivered to an opening date that doesn't move.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="wrap rise">
+    <p class="eyebrow">Experience</p>
+    <h2>Where I've worked</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">IT Team Leader</span>
+        <span class="job-org">· Spinx</span>
+        <span class="job-when">2021 — Present</span>
+      </div>
+      <ul>
+        <li>Lead a team of four technicians supporting 100+ stores, most of them operating 24/7.</li>
+        <li>Own day-to-day uptime for store systems across all locations — network, POS, and payment.</li>
+        <li>Deliver the full IT build-out for 5&ndash;6 new stores each year: network, POS, and
+            payment integrations, from empty building to opening day.</li>
+        <li>Coordinate with POS, payment, and fuel system vendors through rollouts and migrations.</li>
+        <li>Manage the Windows workstation fleet and Active Directory environment company-wide.</li>
+        <li>Build PowerShell tooling for fleet-wide remediation, reporting, and configuration.</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ============ WORK — TODO ============
+       Parked until there are projects worth showing. To bring it back:
+         1. Delete this comment wrapper (the line above and the closing marker below).
+         2. Re-add the nav item in <header>:  <li><a href="#work">work</a></li>
+         3. Fill the [[...]] slots. Add or remove .proj blocks freely — nothing depends on the count.
+
+  <section id="work" class="wrap rise">
+    <p class="eyebrow">Work</p>
+    <h2>Selected projects</h2>
+    <p class="lede">
+      Personal and freelance work. Anything from my day job is described in general terms only.
+    </p>
+
+    <a class="proj" href="[[PROJECT_URL]]">
+      <h3>[[PROJECT_NAME]]</h3>
+      <p>[[ONE_OR_TWO_SENTENCES: what the problem was, what you built, what changed as a result.]]</p>
+      <div class="tags">
+        <span class="tag">[[TECH]]</span><span class="tag">[[TECH]]</span><span class="tag">[[TECH]]</span>
+      </div>
+    </a>
+
+    <a class="proj" href="[[PROJECT_URL]]">
+      <h3>[[PROJECT_NAME]]</h3>
+      <p>[[ONE_OR_TWO_SENTENCES]]</p>
+      <div class="tags">
+        <span class="tag">[[TECH]]</span><span class="tag">[[TECH]]</span>
+      </div>
+    </a>
+  </section>
+
+       ============ END WORK TODO ============ -->
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="wrap rise">
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <hr class="lightbar short" style="margin:18px 0 26px;">
+    <div class="contact-inner">
+      <p>
+        Open to conversations about retail technology, store systems, and infrastructure work.
+        Email is the most reliable way to reach me.
+      </p>
+      <a class="cta" href="mailto:nguyenpt674@gmail.com">nguyenpt674@gmail.com</a>
+      <div class="links">
+        <a href="https://github.com/nguyenpt">GitHub</a>
+        <a href="https://www.linkedin.com/in/phong-nguyen-626b97104/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p>Built and maintained by Phong Nguyen</p></div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.rise');
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function (el) { el.classList.add('seen'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 
 </body>
 </html>

@@ -1,3 +1,10 @@
 # nguyenpt.github.io
 
-# Working Portfolio of Phong Nguyen 4/9/19
+Personal site for Phong Nguyen — IT Team Leader, Spinx.
+
+Single-file static page. No build step, no dependencies beyond
+two Google Fonts. Edit `index.html` directly.
+
+Local preview:
+
+    python -m http.server 8000
